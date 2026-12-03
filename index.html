@@ -3,31 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ASUNAMA</title>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
-    body {
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, Helvetica, sans-serif;
-      overflow: hidden;
-    }
-    h1 {
-      margin: 0;
-      color: #fff;
-      font-weight: bold;
-      font-size: clamp(3rem, 15vw, 12rem);
-      letter-spacing: 0.05em;
-      text-align: center;
-    }
-  </style>
+  <title>Team Asunama | Multirotor team, Chennai Institute of Technology</title>
+  <meta name="description" content="Team Asunama designs, builds and flies multirotor drones at Chennai Institute of Technology.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>ASUNAMA</h1>
+  <header class="top">
+    <a href="#home" class="mark"><img src="assets/logo.png" alt="Team Asunama home" width="44" height="44"></a>
+    <nav>
+      <a href="#results">Results</a>
+      <a href="#work">What we fly</a>
+      <a href="#join">Join</a>
+      <a href="https://www.instagram.com/team_asunama/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pin">
+        <img class="crest" src="assets/logo.png" alt="" width="220" height="220">
+        <h1 class="wordmark">ASUNAMA</h1>
+        <p>The multirotor team of Chennai Institute of Technology.</p>
+      </div>
+    </section>
+
+    <section class="aperture" aria-label="The team">
+      <div class="aperture-pin">
+        <figure>
+          <img src="assets/team-drone.jpg" alt="Team Asunama standing in black shirts, holding one of their multirotors" width="640" height="640">
+        </figure>
+        <p>We design our drones, build them from the ground up, and fly them against teams from across India.</p>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <h2>Flight log</h2>
+      <p class="lede">AIR is All India Rank. TN is rank within Tamil Nadu.</p>
+      <div class="route">
+        <svg class="path" aria-hidden="true"><path class="ahead"/><path class="flown"/></svg>
+        <svg class="quad" aria-hidden="true" viewBox="-50 -50 100 100">
+          <path class="arm" d="M-27-27 27 27M27-27-27 27"/>
+          <g transform="translate(-27 -27)"><circle r="19"/><path class="rotor" d="M-17 0H17"/></g>
+          <g transform="translate(27 -27)"><circle r="19"/><path class="rotor ccw" d="M-17 0H17"/></g>
+          <g transform="translate(-27 27)"><circle r="19"/><path class="rotor ccw" d="M-17 0H17"/></g>
+          <g transform="translate(27 27)"><circle r="19"/><path class="rotor" d="M-17 0H17"/></g>
+          <rect x="-11" y="-14" width="22" height="28" rx="7"/>
+        </svg>
+
+        <ol>
+          <li>
+            <h3>AIR 6</h3>
+            <p class="event">SAEINDIA Autonomous Drone Development Challenge 2023</p>
+          </li>
+          <li>
+            <h3>AIR 5, TN 2</h3>
+            <p class="event">Autonomous Drone Development Challenge 2024</p>
+            <p>Best payload drop.</p>
+          </li>
+          <li>
+            <h3>AIR 5, TN 1</h3>
+            <p class="event">SAEINDIA AeroTHON 2024</p>
+            <p>Special award for the autonomous mission.</p>
+          </li>
+          <li>
+            <h3>1st place</h3>
+            <p class="event">TAFE Innovista 2025, Mech Maverick category</p>
+            <p>Drone-based air quality monitoring during crop residue burning.</p>
+            <img src="assets/tafe-innovista.jpg" alt="Team members receiving the trophy at TAFE Innovista 2025" loading="lazy" width="512" height="640">
+          </li>
+          <li>
+            <h3>AIR 3, TN 1</h3>
+            <p class="event">Autonomous Drone Development Challenge 2025</p>
+            <p>Ranked for overall performance, with a ₹15,000 cash prize.</p>
+            <img src="assets/addc-2025.jpg" alt="The team with their award and certificate after ADDC 2025" loading="lazy" width="640" height="360">
+          </li>
+          <li>
+            <h3>Phase 2</h3>
+            <p class="event">SAEINDIA AeroTHON 2025, Christ University, Bengaluru</p>
+            <p>Cleared Phase 1 and flew manual and autonomous missions in the final round.</p>
+            <img src="assets/aerothon-bengaluru.jpg" alt="Team members beside the AeroTHON 2025 welcome banner" loading="lazy" width="640" height="335">
+          </li>
+          <li>
+            <h3>3rd place</h3>
+            <p class="event">SAE ADDC 2026, technical presentation</p>
+            <img src="assets/addc-2026.jpg" alt="The team on stage with a trophy and their drone at SAE ADDC" loading="lazy" width="640" height="427">
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <h2>What we fly</h2>
+      <p class="lede">Micro unmanned aircraft, flown by hand and on their own.</p>
+      <dl>
+        <div><dt>Autonomous missions</dt><dd>The aircraft flies the task without a pilot on the sticks.</dd></div>
+        <div><dt>Obstacle navigation</dt><dd>Precision flying through a set course.</dd></div>
+        <div><dt>Classification</dt><dd>Identifying targets on board, in flight.</dd></div>
+        <div><dt>Payload delivery</dt><dd>Controlled drops for surveillance and disaster response tasks.</dd></div>
+      </dl>
+    </section>
+
+    <section class="teach">
+      <div>
+        <h2>We teach it too</h2>
+        <p>The team runs hands-on drone workshops, including a two-day drone building session at CIT.</p>
+      </div>
+      <figure>
+        <img src="assets/workshop.jpg" alt="Workshop participants gathered behind a hovering drone on the CIT lawn" loading="lazy" width="640" height="360">
+      </figure>
+      <figure>
+        <img src="assets/aerothon-phase1.jpg" alt="Team members in front of the AeroTHON 2025 banner" loading="lazy" width="640" height="360">
+      </figure>
+    </section>
+
+    <section class="join" id="join">
+      <h2>Fly with us</h2>
+      <p>If you study at CIT and care about UAVs and engineering, send us a message.</p>
+      <a class="button" href="https://www.instagram.com/team_asunama/" target="_blank" rel="noopener">Message us on Instagram</a>
+    </section>
+  </main>
+
+  <footer>
+    <ul>
+      <li><a href="https://www.instagram.com/team_asunama/" target="_blank" rel="noopener">Instagram <span>@team_asunama</span></a></li>
+      <li><a href="https://www.linkedin.com/in/asunama-club" target="_blank" rel="noopener">LinkedIn <span>asunama-club</span></a></li>
+    </ul>
+    <p>Team Asunama, Chennai Institute of Technology</p>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

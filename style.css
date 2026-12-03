@@ -1,0 +1,143 @@
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #8c8c8c;
+  --line: #2b2b2b;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font: 400 1.0625rem/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; filter: grayscale(1) contrast(1.08); }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+h2 {
+  font-stretch: 125%;
+  font-weight: 750;
+  font-size: clamp(2rem, 6vw, 4.75rem);
+  line-height: 1;
+}
+.lede { color: var(--grey); margin-top: 1rem; max-width: 44ch; }
+
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem var(--pad);
+  mix-blend-mode: difference;
+}
+.top nav { display: flex; gap: clamp(.9rem, 2.5vw, 2.25rem); font-size: .95rem; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.mark img { width: 44px; height: 44px; border-radius: 50%; }
+
+/* Hero: the wordmark narrows and grows taller as you scroll */
+.hero { height: 190vh; }
+.hero-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 1.5rem; padding: 0 var(--pad); text-align: center;
+}
+.crest { width: clamp(110px, 22vh, 220px); border-radius: 50%; }
+.wordmark {
+  font-weight: 800; font-stretch: 125%;
+  font-size: 11vw; line-height: .85; white-space: nowrap;
+}
+.hero p { color: var(--grey); }
+
+/* Team photo opens from a slit */
+.aperture { height: 220vh; }
+.aperture-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 2rem; padding: 5rem var(--pad) 2rem;
+}
+.aperture figure {
+  width: min(100%, 62vh);
+  clip-path: inset(calc((1 - var(--open, 1)) * 49%) 0);
+}
+.aperture img { width: 100%; aspect-ratio: 1; object-fit: cover; transform: scale(calc(1.35 - var(--open, 1) * .35)); }
+.aperture p { font-size: clamp(1.15rem, 2.2vw, 1.6rem); max-width: 34ch; text-align: center; line-height: 1.35; }
+
+/* Results */
+.results { background: var(--white); color: var(--black); padding: 9rem var(--pad) 8rem; }
+.results .lede { color: #595959; }
+.route { position: relative; max-width: 1100px; margin: 5rem auto 0; }
+.route svg.path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.path path { fill: none; stroke-width: 2; }
+.path .ahead { stroke: #c4c4c4; stroke-dasharray: 2 8; }
+.path .flown { stroke: var(--black); }
+.quad {
+  position: absolute; left: 0; top: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  z-index: 2; pointer-events: none; overflow: visible;
+}
+.quad circle { fill: none; stroke: var(--black); stroke-width: 1.5; }
+.quad .arm { stroke: var(--black); stroke-width: 5; }
+.quad rect { fill: var(--black); }
+.rotor { stroke: var(--black); stroke-width: 3; stroke-linecap: round; animation: spin .28s linear infinite; }
+.rotor.ccw { animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.route ol { list-style: none; }
+.route li { position: relative; width: 42%; padding: 3rem 0 4rem; }
+.route li:nth-child(even) { margin-left: 58%; }
+.route h3 { font-stretch: 62%; font-weight: 800; font-size: clamp(3.25rem, 8vw, 7rem); line-height: .95; }
+.route .event { font-weight: 700; margin-top: .75rem; }
+.route li p + p { margin-top: .4rem; color: #444; }
+.route li img { margin-top: 1.5rem; width: 100%; }
+
+/* What we fly */
+.work { padding: 9rem var(--pad); }
+.work dl { margin-top: 4rem; border-top: 1px solid var(--line); }
+.work dl div {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 3rem; align-items: baseline;
+  padding: 2rem 0; border-bottom: 1px solid var(--line);
+}
+.work dt { font-stretch: 125%; font-weight: 600; font-size: clamp(1.35rem, 3.2vw, 2.6rem); line-height: 1.1; }
+.work dd { color: var(--grey); max-width: 42ch; }
+
+.teach { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem var(--pad) 9rem; align-items: end; }
+.teach > div { grid-column: 1 / -1; margin-bottom: 2rem; }
+.teach p { margin-top: 1rem; max-width: 46ch; color: var(--grey); }
+.teach img { width: 100%; }
+
+.join { background: var(--white); color: var(--black); padding: 9rem var(--pad); }
+.join p { margin-top: 1.25rem; max-width: 40ch; }
+.button {
+  display: inline-block; margin-top: 2.5rem; padding: 1rem 1.75rem;
+  border: 2px solid var(--black); background: var(--black); color: var(--white);
+  font-weight: 700; text-decoration: none;
+}
+.button:hover { background: var(--white); color: var(--black); }
+
+footer { padding: 5rem var(--pad) 2.5rem; }
+footer ul { list-style: none; border-top: 1px solid var(--line); }
+footer li a {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem;
+  padding: 1.5rem .75rem; border-bottom: 1px solid var(--line); text-decoration: none;
+  font-stretch: 125%; font-weight: 700; font-size: clamp(1.6rem, 5vw, 3.5rem);
+}
+footer li a span { font-stretch: 100%; font-weight: 400; font-size: 1rem; color: var(--grey); }
+footer li a:hover { background: var(--white); color: var(--black); }
+footer > p { margin-top: 3rem; color: var(--grey); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .top nav a:nth-child(2) { display: none; }
+  .route li, .route li:nth-child(even) { width: auto; margin-left: 4rem; padding: 2rem 0 3rem; }
+  .quad { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .work dl div, .teach { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero, .aperture { height: auto; }
+  .hero-pin, .aperture-pin { position: static; height: auto; min-height: 100vh; }
+  .rotor { animation: none; }
+  .quad, .path .flown { display: none; }
+}
